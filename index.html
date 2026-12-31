@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="नव वर्ष 2027 की हार्दिक शुभकामनाएँ और 42 चुनिंदा हिंदी शायरी। अपना नाम लिखकर पर्सनल विशिंग लिंक बनाएं और WhatsApp, Facebook, Telegram या X पर शेयर करें।" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="नव वर्ष 2027 की शुभकामनाएँ — हिंदी शायरी संग्रह" />
+  <meta property="og:description" content="अपना नाम लिखें और दोस्तों-परिवार को नव वर्ष 2027 की 42 हिंदी शायरी के साथ विशेष लिंक भेजें।" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>नव वर्ष 2027 की शुभकामनाएँ — हिंदी शायरी संग्रह</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #060914;
+      --bg-mid: #0c1428;
+      --card-bg: rgba(16, 26, 51, 0.84);
+      --card-border: rgba(255, 213, 128, 0.24);
+      --gold: #ffd57e;
+      --gold-bright: #fff0bd;
+      --amber: #f59e0b;
+      --rose: #fb7185;
+      --cyan: #38bdf8;
+      --emerald: #34d399;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Noto Sans Devanagari", "Playfair Display", sans-serif;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(245, 158, 11, 0.16), transparent 36%),
+        radial-gradient(circle at 84% 18%, rgba(251, 113, 133, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.12), transparent 45%),
+        linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-mid) 55%, #070b18 100%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    #skyCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    /* Top Nav */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      border-radius: 18px;
+      background: rgba(11, 19, 39, 0.82);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(12px);
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      font-size: 1rem;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.9rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .test-toggle-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.14);
+      color: #bae6fd;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .test-toggle-btn.active {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #061224;
+      border-color: transparent;
+    }
+
+    /* Preview / Test Drawer */
+    .test-drawer {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: rgba(9, 24, 48, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      margin-bottom: 18px;
+    }
+
+    .test-drawer.open { display: flex; }
+
+    .test-drawer-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #7dd3fc;
+    }
+
+    .test-drawer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Sender Banner (?from=) */
+    .sender-banner {
+      display: none;
+      text-align: center;
+      padding: 20px 22px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(251, 113, 133, 0.16), rgba(16, 26, 51, 0.92));
+      border: 1.5px solid rgba(255, 213, 128, 0.55);
+      box-shadow: 0 14px 40px rgba(245, 158, 11, 0.18);
+      margin-bottom: 20px;
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+
+    .sender-banner.active { display: block; }
+    .sender-banner .tag {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(255, 213, 128, 0.18);
+      color: var(--gold-bright);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .sender-banner h2 {
+      font-size: clamp(1.35rem, 3.2vw, 2.2rem);
+      color: var(--gold-bright);
+      font-weight: 800;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 14px 40px rgba(245, 158, 11, 0.18); }
+      50% { box-shadow: 0 18px 52px rgba(255, 213, 128, 0.34); }
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 32px 20px 28px;
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(18, 30, 59, 0.85), rgba(10, 17, 35, 0.88));
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .year-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 213, 128, 0.14);
+      border: 1px solid rgba(255, 213, 128, 0.38);
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 5vw, 3.4rem);
+      line-height: 1.2;
+      font-weight: 800;
+      background: linear-gradient(90deg, #fff3c4, #ffd57e, #fb7185, #ffd57e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 740px;
+      margin: 0 auto 22px;
+      font-size: 1.02rem;
+    }
+
+    /* Name & Link Generator Box */
+    .generator-box {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(7, 12, 26, 0.72);
+      border: 1px solid rgba(255, 213, 128, 0.32);
+    }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .input-row input {
+      flex: 1 1 280px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 213, 128, 0.4);
+      background: rgba(15, 25, 49, 0.95);
+      color: #fff;
+      font-size: 1rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .input-row input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(255, 213, 128, 0.18);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 16px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 213, 128, 0.35);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      background: rgba(255, 213, 128, 0.14);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #111827;
+      border: none;
+    }
+
+    .btn-gold:hover { background: linear-gradient(135deg, #fde047, #f59e0b); }
+
+    .share-panel {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(255, 213, 128, 0.28);
+    }
+
+    .share-panel.active { display: block; }
+
+    .link-preview {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .link-preview input {
+      flex: 1 1 300px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 213, 128, 0.3);
+      background: rgba(4, 8, 18, 0.85);
+      color: var(--gold-bright);
+      font-size: 0.88rem;
+    }
+
+    .share-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .btn-wa { background: rgba(37, 211, 102, 0.18); border-color: rgba(37, 211, 102, 0.5); color: #86efac; }
+    .btn-fb { background: rgba(59, 130, 246, 0.2); border-color: rgba(96, 165, 250, 0.5); color: #93c5fd; }
+    .btn-tg { background: rgba(14, 165, 233, 0.2); border-color: rgba(56, 189, 248, 0.5); color: #7dd3fc; }
+    .btn-tw { background: rgba(148, 163, 184, 0.18); border-color: rgba(203, 213, 225, 0.45); color: #f1f5f9; }
+
+    /* Ad Slots */
+    .ad-wrapper {
+      margin: 22px 0;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(11, 19, 39, 0.72);
+      border: 1px dashed rgba(255, 213, 128, 0.35);
+      text-align: center;
+    }
+
+    .ad-label {
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .ad-placeholder {
+      padding: 18px;
+      border-radius: 12px;
+      background: rgba(255, 213, 128, 0.05);
+      color: var(--gold);
+      font-size: 0.88rem;
+    }
+
+    .ad-mock-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0.14), rgba(56, 189, 248, 0.14));
+      border: 1px solid rgba(255, 213, 128, 0.45);
+      text-align: left;
+    }
+
+    .ad-mock-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #fbbf24;
+      color: #111827;
+      margin-bottom: 4px;
+    }
+
+    /* Spotlight */
+    .spotlight {
+      padding: 22px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(24, 38, 74, 0.92), rgba(14, 23, 47, 0.94));
+      border: 1px solid rgba(255, 213, 128, 0.4);
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .spotlight-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .spotlight-quote {
+      font-size: clamp(1.12rem, 2.4vw, 1.45rem);
+      color: #fff;
+      font-weight: 600;
+      white-space: pre-line;
+      margin-bottom: 14px;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab {
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: rgba(16, 26, 51, 0.8);
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .tab.active, .tab:hover {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #111827;
+      border-color: transparent;
+    }
+
+    .search-box input {
+      padding: 10px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: rgba(16, 26, 51, 0.9);
+      color: #fff;
+      font-family: inherit;
+      min-width: 230px;
+    }
+
+    /* Shayari Grid */
+    .shayari-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 20px;
+      border-radius: 20px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 213, 128, 0.65);
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .card-text {
+      font-size: 1.04rem;
+      color: #f8fafc;
+      white-space: pre-line;
+      font-weight: 500;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      flex: 1 1 auto;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 213, 128, 0.25);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip-btn:hover { border-color: var(--gold); background: rgba(255, 213, 128, 0.14); }
+    .chip-btn.fav.active { color: #fda4af; border-color: rgba(251, 113, 133, 0.7); background: rgba(251, 113, 133, 0.16); }
+
+    /* Editorial & FAQ */
+    .info-section {
+      margin-top: 30px;
+      padding: 24px;
+      border-radius: 22px;
+      background: rgba(13, 22, 45, 0.88);
+      border: 1px solid var(--card-border);
+    }
+
+    .info-section h2 {
+      color: var(--gold-bright);
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+    }
+
+    .info-section p, .info-section li {
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .info-section ul { padding-left: 20px; margin-bottom: 16px; }
+
+    details {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 213, 128, 0.2);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 32px;
+      padding: 24px 20px;
+      border-radius: 22px;
+      background: rgba(9, 15, 31, 0.92);
+      border: 1px solid var(--card-border);
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .footer-links button {
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .creator-credit {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      text-shadow: 0 0 18px rgba(255, 213, 128, 0.45);
+      margin-top: 6px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 16, 0.8);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 660px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px;
+      border-radius: 22px;
+      background: #0d1730;
+      border: 1px solid var(--gold);
+      color: var(--text);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal h3 { color: var(--gold-bright); font-size: 1.25rem; }
+
+    .modal p, .modal li { color: var(--muted); font-size: 0.95rem; margin-bottom: 8px; }
+    .modal ul { padding-left: 20px; }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.88rem; color: var(--gold); margin-bottom: 4px; }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background: #070d1d;
+      color: #fff;
+      font-family: inherit;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #fbbf24;
+      color: #111827;
+      font-weight: 800;
+      padding: 10px 20px;
+      border-radius: 999px;
+      z-index: 100;
+      transition: transform 0.25s ease;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: var(--gold-bright);
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="skyCanvas"></canvas>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">🎆 नव वर्ष 2027</div>
+      <div class="nav-group">
+        <nav class="nav-links" aria-label="मुख्य नेविगेशन">
+          <a href="#generator">लिंक बनाएं</a>
+          <a href="#shayariSection">42 हिंदी शायरी</a>
+          <a href="#guideSection">मार्गदर्शन</a>
+          <a href="#faqSection">FAQ</a>
+        </nav>
+        <button id="testModeToggle" class="test-toggle-btn" type="button">🧪 Test Mode</button>
+      </div>
+    </header>
+
+    <!-- Preview / Test Drawer -->
+    <section id="testDrawer" class="test-drawer" aria-label="टेस्ट मोड नियंत्रक">
+      <div class="test-drawer-title">🧪 Test Mode: AdSense बॉक्स और <code>?from=</code> बैनर तुरंत जांचें</div>
+      <div class="test-drawer-actions">
+        <button id="testBannerBtn" class="btn" type="button">✨ Demo ?from= Banner</button>
+        <button id="testAdsBtn" class="btn" type="button">📢 Toggle Mock Ads</button>
+        <button id="testFireworksBtn" class="btn" type="button">🎆 Test Fireworks</button>
+        <button id="clearTestBannerBtn" class="btn" type="button">✕ Reset Banner</button>
+      </div>
+    </section>
+
+    <!-- Personalized Sender Banner (?from=) -->
+    <section id="senderBanner" class="sender-banner" aria-live="polite">
+      <div class="tag">✨ विशेष शुभकामना संदेश ✨</div>
+      <h2 id="senderBannerText"></h2>
+    </section>
+
+    <!-- Hero & Viral Link Generator -->
+    <section id="generator" class="hero">
+      <div class="year-pill">🎊 Happy New Year 2027 • स्वागत है 🎊</div>
+      <h1>नव वर्ष 2027 की हार्दिक शुभकामनाएँ</h1>
+      <p>अपना नाम लिखें, अपना खास शेयरिंग लिंक बनाएं और WhatsApp, Facebook, Telegram या X पर भेजें। जो भी आपका लिंक खोलेगा, उसे आपके नाम के साथ 2027 की बधाई दिखेगी।</p>
+
+      <div class="generator-box">
+        <div class="input-row">
+          <input id="nameInput" type="text" maxlength="50" placeholder="यहाँ अपना नाम लिखें (जैसे: Samsad Khan)" aria-label="अपना नाम लिखें" />
+          <button id="generateBtn" class="btn btn-gold" type="button">✨ लिंक बनाएं और आतिशबाज़ी करें</button>
+          <button id="soundBtn" class="btn" type="button">🔔 ध्वनि: चालू</button>
+        </div>
+
+        <div id="sharePanel" class="share-panel">
+          <div class="link-preview">
+            <input id="shareLinkInput" type="text" readonly aria-label="तैयार शेयरिंग लिंक" />
+            <button id="copyLinkBtn" class="btn btn-gold" type="button">📋 लिंक कॉपी करें</button>
+          </div>
+          <div class="share-buttons">
+            <a id="waShare" class="btn btn-wa" target="_blank" rel="noopener">💬 WhatsApp</a>
+            <a id="fbShare" class="btn btn-fb" target="_blank" rel="noopener">📘 Facebook</a>
+            <a id="tgShare" class="btn btn-tg" target="_blank" rel="noopener">✈️ Telegram</a>
+            <a id="twShare" class="btn btn-tw" target="_blank" rel="noopener">𝕏 X / Twitter</a>
+            <button id="nativeShareBtn" class="btn" type="button">📤 Instagram / अन्य</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ad Slot 1: Top Banner -->
+    <div class="ad-wrapper" aria-label="विज्ञापन क्षेत्र">
+      <span class="ad-label">विज्ञापन • Top Banner</span>
+      <div id="ad-slot-top" class="ad-placeholder">Google AdSense Top Banner Slot (अपनी AdSense ID और Slot ID कॉन्फ़िगर करें)</div>
+    </div>
+
+    <!-- Spotlight -->
+    <section class="spotlight" aria-label="विशेष शायरी">
+      <div class="spotlight-top">
+        <span id="spotlightCat" class="year-pill" style="margin:0;">🌟 आज की विशेष शायरी</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="surpriseBtn" class="btn btn-gold" type="button">🎲 नई शायरी चुनें</button>
+          <button id="copySpotlightBtn" class="btn" type="button">📋 कॉपी</button>
+        </div>
+      </div>
+      <div id="spotlightText" class="spotlight-quote"></div>
+    </section>
+
+    <!-- Controls & 42 Shayari Grid -->
+    <section id="shayariSection">
+      <div class="controls">
+        <div class="tabs" role="tablist" aria-label="शायरी श्रेणियाँ">
+          <button class="tab active" data-cat="सभी">सभी (42)</button>
+          <button class="tab" data-cat="दोस्ती">दोस्ती</button>
+          <button class="tab" data-cat="प्यार">प्यार</button>
+          <button class="tab" data-cat="परिवार">परिवार</button>
+          <button class="tab" data-cat="प्रेरणादायक">प्रेरणादायक</button>
+          <button class="tab" data-cat="मज़ेदार">मज़ेदार</button>
+          <button class="tab" data-cat="पसंदीदा">❤️ पसंदीदा</button>
+        </div>
+        <div class="search-box">
+          <input id="searchInput" type="search" placeholder="शायरी खोजें..." aria-label="शायरी खोजें" />
+        </div>
+      </div>
+
+      <div id="shayariGrid" class="shayari-grid"></div>
+    </section>
+
+    <!-- Ad Slot 2: In-Feed Banner -->
+    <div class="ad-wrapper" aria-label="विज्ञापन क्षेत्र">
+      <span class="ad-label">विज्ञापन • In-Feed Banner</span>
+      <div id="ad-slot-mid" class="ad-placeholder">Google AdSense In-Feed Banner Slot</div>
+    </div>
+
+    <!-- Editorial Guide -->
+    <section id="guideSection" class="info-section">
+      <h2>नव वर्ष 2027 की परंपराएँ और शुभकामना संदेश लिखने के टिप्स</h2>
+      <p>नया साल केवल कैलेंडर बदलने का नाम नहीं है, बल्कि पुराने अनुभवों से सीखकर नए संकल्प लेने का अवसर है। सही शब्दों में भेजी गई शुभकामनाएँ रिश्तों को और गहरा बनाती हैं।</p>
+      <ul>
+        <li><strong>व्यक्तिगत स्पर्श दें:</strong> संदेश में सामने वाले का नाम या कोई साझा याद जोड़ें।</li>
+        <li><strong>सकारात्मक शुरुआत करें:</strong> सेहत, तरक्की, शांति और मुस्कान की दुआ शामिल करें।</li>
+        <li><strong>छोटा और असरदार रखें:</strong> WhatsApp स्टेटस या ग्रुप के लिए 2–4 पंक्तियों की शायरी सबसे बेहतर रहती है।</li>
+      </ul>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faqSection" class="info-section">
+      <h2>अक्सर पूछे जाने वाले प्रश्न (FAQ)</h2>
+      <details>
+        <summary>क्या यह विशिंग लिंक पूरी तरह मुफ़्त है?</summary>
+        <p>हाँ, आप अपना नाम लिखकर अनलिमिटेड शुभकामना लिंक बना सकते हैं और शेयर कर सकते हैं।</p>
+      </details>
+      <details>
+        <summary>जब मैं लिंक शेयर करता हूँ तो सामने वाले को मेरा नाम कैसे दिखता है?</summary>
+        <p>लिंक में <code>?from=आपका-नाम</code> जुड़ जाता है, जिससे खुलते ही सबसे ऊपर आपके नाम के साथ 2027 की बधाई दिखाई देती है।</p>
+      </details>
+      <details>
+        <summary>क्या पसंदीदा (❤️) शायरी सेव रहती है?</summary>
+        <p>हाँ, आपके ब्राउज़र के <code>localStorage</code> में पसंदीदा शायरी सुरक्षित रहती है।</p>
+      </details>
+    </section>
+
+    <!-- Ad Slot 3: Footer Banner -->
+    <div class="ad-wrapper" aria-label="विज्ञापन क्षेत्र">
+      <span class="ad-label">विज्ञापन • Footer Banner</span>
+      <div id="ad-slot-footer" class="ad-placeholder">Google AdSense Footer Banner Slot</div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-links">
+        <button type="button" data-modal="privacy">Privacy Policy</button>
+        <button type="button" data-modal="about">About Us</button>
+        <button type="button" data-modal="terms">Terms &amp; Conditions</button>
+        <button type="button" data-modal="contact">Contact Us</button>
+        <button type="button" data-modal="adsHelper">Owner: ads.txt Helper</button>
+      </div>
+      <div class="creator-credit">यह वेबसाइट Samsad Khan CSS द्वारा बनाई गई है • Made with ❤️ by Samsad Khan CSS</div>
+    </footer>
+  </div>
+
+  <!-- Modal -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle">सूचना</h3>
+        <button id="closeModalBtn" class="btn" type="button">✕ बंद करें</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    // 1. AdSense Configuration (अपनी असली ca-pub-ID और Slot IDs यहाँ डालें)
+    // =========================================================================
+    window.ADSENSE_CONFIG = {
+      enableAutoAdsScript: false,
+      clientId: "ca-pub-XXXXXXXXXXXX",
+      slots: {
+        top: "",
+        mid: "",
+        footer: ""
+      }
+    };
+
+    let mockAdsActive = false;
+
+    function renderAdSlots() {
+      const cfg = window.ADSENSE_CONFIG;
+      const validClient = /^ca-pub-\d{10,20}$/.test(cfg.clientId);
+      const slotMeta = [
+        { id: "ad-slot-top", slotId: cfg.slots.top, label: "Top Responsive Banner (728×90 / Fluid)" },
+        { id: "ad-slot-mid", slotId: cfg.slots.mid, label: "In-Feed Responsive Banner (Fluid)" },
+        { id: "ad-slot-footer", slotId: cfg.slots.footer, label: "Footer Responsive Banner (Fluid)" }
+      ];
+
+      slotMeta.forEach(({ id, slotId, label }) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+
+        if (validClient && /^\d{6,20}$/.test(slotId)) {
+          el.className = "";
+          el.innerHTML = `
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="${cfg.clientId}"
+                 data-ad-slot="${slotId}"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>`;
+          try {
+            (window.adsbygoogle = window.adsbygoogle || []).push({});
+          } catch (_) {}
+        } else if (mockAdsActive) {
+          el.className = "";
+          el.innerHTML = `
+            <div class="ad-mock-card">
+              <div>
+                <div class="ad-mock-badge">TEST AD PREVIEW</div>
+                <div style="font-weight:700; color:#fff;">${label}</div>
+                <div style="font-size:0.82rem; color:var(--muted);">Client: ${cfg.clientId} • Slot: ${slotId || "DEMO-SLOT"}</div>
+              </div>
+              <span class="btn btn-gold" style="pointer-events:none; padding:8px 14px; font-size:0.82rem;">नव वर्ष 2027 ऑफ़र</span>
+            </div>`;
+        } else {
+          el.className = "ad-placeholder";
+          el.textContent = `Google AdSense ${label.split(" ")[0]} Banner Slot (अपनी AdSense ID और Slot ID कॉन्फ़िगर करें)`;
+        }
+      });
+    }
+
+    (function initAdSense() {
+      const cfg = window.ADSENSE_CONFIG;
+      const validClient = /^ca-pub-\d{10,20}$/.test(cfg.clientId);
+      if (cfg.enableAutoAdsScript && validClient) {
+        const s = document.createElement("script");
+        s.async = true;
+        s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(cfg.clientId)}`;
+        s.crossOrigin = "anonymous";
+        document.head.appendChild(s);
+      }
+      renderAdSlots();
+    })();
+
+    // =========================================================================
+    // 2. 42 Pure Hindi Shayari for New Year 2027
+    // =========================================================================
+    const SHAYARI_LIST = [
+      { id: 1, cat: "दोस्ती", text: "पुराने साल को अलविदा, नए 2027 का स्वागत है,\nयारी अपनी यूँ ही चमके, यही दिल की चाहत है।" },
+      { id: 2, cat: "दोस्ती", text: "दोस्त मिले हैं तो हर मौसम सुहाना है,\n2027 में भी साथ निभाना, यही पुराना तराना है।" },
+      { id: 3, cat: "दोस्ती", text: "ना दूरी हो, ना कोई शिकवा-गिला,\n2027 में हर मोड़ पर यार तुझसे मिले सिलसिला।" },
+      { id: 4, cat: "दोस्ती", text: "हँसी-मज़ाक और चाय की प्याली,\n2027 लाए दोस्ती की हर सुबह निराली।" },
+      { id: 5, cat: "दोस्ती", text: "ज़माने बदलें तो बदलें, पर अपनी यारी वही रहे,\n2027 में हर ख़ुशी तेरी दहलीज़ पर खड़ी रहे।" },
+      { id: 6, cat: "दोस्ती", text: "मंज़िलें नई होंगी, रास्ते भी हसीन होंगे,\n2027 में तेरे हर फ़ैसले यक़ीन होंगे।" },
+      { id: 7, cat: "दोस्ती", text: "दुआ है रब से कि तेरा हर दिन खास हो,\n2027 में दोस्ती का हर पल पास हो।" },
+      { id: 8, cat: "दोस्ती", text: "ख़्वाबों की उड़ान और दोस्तों का साथ,\n2027 में छू लें हम हर नई बात।" },
+
+      { id: 9, cat: "प्यार", text: "साल बदलेगा, पर मेरी मोहब्बत वही रहेगी,\n2027 में भी मेरी हर धड़कन तेरे नाम कहेगी।" },
+      { id: 10, cat: "प्यार", text: "तेरी मुस्कान से ही रोशन है मेरा जहाँ,\n2027 में भी यूँ ही थामे रखना मेरा हाथ यहाँ।" },
+      { id: 11, cat: "प्यार", text: "चाँद-तारों की ज़रूरत क्या जब तू साथ है,\n2027 का हर लम्हा मेरे लिए ख़ास है।" },
+      { id: 12, cat: "प्यार", text: "दिल की हर दुआ में बस तेरा ही नाम है,\n2027 में भी तुझसे मिलने का अरमान तमाम है।" },
+      { id: 13, cat: "प्यार", text: "नए साल की पहली किरण तुझी से हो,\n2027 में हर ख़ुशी तेरी झोली में हो।" },
+      { id: 14, cat: "प्यार", text: "बिन कहे समझ लो तुम मेरे जज़्बात,\n2027 में भी महकती रहें हमारी मुलाक़ात।" },
+      { id: 15, cat: "प्यार", text: "तुम हो तो हर पल ईद और दिवाली है,\n2027 की हर रात भी मतवाली है।" },
+      { id: 16, cat: "प्यार", text: "सदियों तक कायम रहे यह प्यार का बंधन,\n2027 में खिल उठे हमारा हर आँगन।" },
+
+      { id: 17, cat: "परिवार", text: "माँ-बाप की दुआओं का साया सदा रहे,\n2027 में घर-आँगन खुशियों से भरा रहे।" },
+      { id: 18, cat: "परिवार", text: "रिश्तों की मिठास कभी कम न हो,\n2027 में परिवार की आँखों में कोई ग़म न हो।" },
+      { id: 19, cat: "परिवार", text: "एकता, विश्वास और अपनों का प्यार,\n2027 लाए आपके घर खुशियों की बहार।" },
+      { id: 20, cat: "परिवार", text: "छोटे-बड़े सबका साथ हो, सेहत का वरदान हो,\n2027 में हर घर में सुख-शांति का सम्मान हो।" },
+      { id: 21, cat: "परिवार", text: "त्योहारों जैसी रौनक हर रोज़ आए,\n2027 में आपका परिवार सदा मुस्कुराए।" },
+      { id: 22, cat: "परिवार", text: "बड़ों का आशीर्वाद और बच्चों की किलकारी,\n2027 में सबसे प्यारी हो दुनिया हमारी।" },
+      { id: 23, cat: "परिवार", text: "हर दुख कोसों दूर रहे, सुख पास आए,\n2027 में अपनों का हर सपना सच हो जाए।" },
+      { id: 24, cat: "परिवार", text: "घर की दीवारों पर खुशियों के रंग हों,\n2027 में हम सब हमेशा संग हों।" },
+
+      { id: 25, cat: "प्रेरणादायक", text: "गिरकर उठना ही असली जीत का पैग़ाम है,\n2027 में मेहनत से लिखना अपना मुक़ाम है।" },
+      { id: 26, cat: "प्रेरणादायक", text: "रुकना नहीं है, अभी तो सफ़र बाकी है,\n2027 में वो सब पाना है जो अभी बाक़ी है।" },
+      { id: 27, cat: "प्रेरणादायक", text: "अंधेरों से डरना कैसा, सुबह आने वाली है,\n2027 की धूप हर मुश्किल मिटाने वाली है।" },
+      { id: 28, cat: "प्रेरणादायक", text: "ख़ुद पर भरोसा रखो, दुनिया झुकेगी ज़रूर,\n2027 में तुम्हारी कामयाबी होगी भरपूर।" },
+      { id: 29, cat: "प्रेरणादायक", text: "हर नया दिन एक नया मौका लाता है,\n2027 में वही जीतता है जो हिम्मत दिखाता है।" },
+      { id: 30, cat: "प्रेरणादायक", text: "सपनों को पंख दो, हौसलों को उड़ान,\n2027 बनाएगा तुम्हें अपनी दुनिया की शान।" },
+      { id: 31, cat: "प्रेरणादायक", text: "सबर, अनुशासन और सच्ची लगन,\n2027 में बदल देगी तुम्हारा जीवन।" },
+      { id: 32, cat: "प्रेरणादायक", text: "बीती बातों को सबक़ बनाओ,\n2027 में इतिहास नया रचाओ।" },
+      { id: 33, cat: "प्रेरणादायक", text: "छोटे क़दम भी बड़े शिखर तक ले जाते हैं,\n2027 में सपने हक़ीक़त बन जाते हैं।" },
+
+      { id: 34, cat: "मज़ेदार", text: "2027 में डाइट कल से शुरू होगी,\nऔर अलार्म बजते ही नींद फिर पूरी होगी।" },
+      { id: 35, cat: "मज़ेदार", text: "बैंक बैलेंस भले थोड़ा शर्माता रहे,\nपर 2027 में पार्टी का न्योता आता रहे।" },
+      { id: 36, cat: "मज़ेदार", text: "नए साल में वाई-फ़ाई तेज़ चले,\nऔर बॉस का मूड हमेशा अच्छा ढले।" },
+      { id: 37, cat: "मज़ेदार", text: "2027 में कसम खाई है कम बोलने की,\nपर दोस्त मिले तो फिर शुरू होगी पोल खोलने की।" },
+      { id: 38, cat: "मज़ेदार", text: "उधारी देने वाले दूर रहें ज़रा,\n2027 में हम भी हैं थोड़े ख़फ़ा।" },
+      { id: 39, cat: "मज़ेदार", text: "नए साल में गोलपोस्ट चाहे बदल जाए,\nपर समोसे-चाय का कोटा न घटने पाए।" },
+      { id: 40, cat: "मज़ेदार", text: "2027 में फ़ोन की बैटरी फुल रहे,\nऔर फ़ालतू के नोटिफ़िकेशन गुल रहें।" },
+      { id: 41, cat: "मज़ेदार", text: "संकल्प तो हर साल बड़े लेते हैं,\n2027 में कम से कम पूरे तो कर लेते हैं।" },
+      { id: 42, cat: "मज़ेदार", text: "नव वर्ष 2027 मुबारक हो मेरे यार,\nअबकी बार कम से कम मिल जाए एक शानदार उपहार।" }
+    ];
+
+    // =========================================================================
+    // 3. State, Personalization (?from=) & Sharing
+    // =========================================================================
+    const FAV_KEY = "hny2027_favs_v1";
+    let favorites = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+    let currentCat = "सभी";
+    let searchQuery = "";
+    let soundEnabled = true;
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const senderFromUrl = (urlParams.get("from") || "").trim();
+
+    const senderBanner = document.getElementById("senderBanner");
+    const senderBannerText = document.getElementById("senderBannerText");
+    const nameInput = document.getElementById("nameInput");
+    const sharePanel = document.getElementById("sharePanel");
+    const shareLinkInput = document.getElementById("shareLinkInput");
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove("show"), 2400);
+    }
+
+    function copyTextSafe(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (_) {
+        showToast("कॉपी नहीं हो सका");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function buildShareUrl(senderName) {
+      const base = `${window.location.origin}${window.location.pathname}`;
+      return senderName ? `${base}?from=${encodeURIComponent(senderName)}` : base;
+    }
+
+    function applySenderBanner(senderName) {
+      if (!senderName) {
+        senderBanner.classList.remove("active");
+        senderBannerText.textContent = "";
+        return;
+      }
+      senderBannerText.textContent = `${senderName} की तरफ़ से आपको 2027 Happy New Year की हार्दिक शुभकामनाएँ और बधाई!`;
+      senderBanner.classList.add("active");
+    }
+
+    function updateShareLinks(senderName) {
+      const link = buildShareUrl(senderName);
+      shareLinkInput.value = link;
+      const greeting = senderName
+        ? `${senderName} की तरफ़ से आपको नव वर्ष 2027 की हार्दिक शुभकामनाएँ और बधाई! 🎉`
+        : `आपको नव वर्ष 2027 की हार्दिक शुभकामनाएँ और बधाई! 🎉`;
+      const encodedText = encodeURIComponent(greeting);
+      const encodedUrl = encodeURIComponent(link);
+
+      document.getElementById("waShare").href = `https://api.whatsapp.com/send?text=${encodedText}%20${encodedUrl}`;
+      document.getElementById("fbShare").href = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
+      document.getElementById("tgShare").href = `https://t.me/share/url?url=${encodedUrl}&text=${encodedText}`;
+      document.getElementById("twShare").href = `https://twitter.com/intent/tweet?text=${encodedText}&url=${encodedUrl}`;
+      sharePanel.classList.add("active");
+    }
+
+    if (senderFromUrl) {
+      applySenderBanner(senderFromUrl);
+      document.title = `${senderFromUrl} की तरफ़ से नव वर्ष 2027 की शुभकामनाएँ`;
+      nameInput.value = senderFromUrl;
+      updateShareLinks(senderFromUrl);
+    }
+
+    // =========================================================================
+    // 4. WebAudio Chime & Fireworks Canvas
+    // =========================================================================
+    function playChime() {
+      if (!soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.08, ctx.currentTime + idx * 0.08 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.08 + 0.45);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.08);
+          osc.stop(ctx.currentTime + idx * 0.08 + 0.5);
+        });
+      } catch (_) {}
+    }
+
+    const canvas = document.getElementById("skyCanvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    function spawnBurst(x, y, count = 48) {
+      const palette = ["#ffd57e", "#fb7185", "#38bdf8", "#34d399", "#fff0bd"];
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.25;
+        const speed = 1.6 + Math.random() * 4.5;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: 0.015 + Math.random() * 0.015,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          size: 2 + Math.random() * 2.5
+        });
+      }
+    }
+
+    function animateSky() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (Math.random() < 0.025) {
+        spawnBurst(Math.random() * canvas.width, Math.random() * canvas.height * 0.55, 28);
+      }
+      particles = particles.filter(p => p.alpha > 0.02);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.04;
+        p.alpha -= p.decay;
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animateSky);
+    }
+    animateSky();
+
+    // =========================================================================
+    // 5. Render Shayari & Spotlight
+    // =========================================================================
+    const grid = document.getElementById("shayariGrid");
+    const spotlightText = document.getElementById("spotlightText");
+    const spotlightCat = document.getElementById("spotlightCat");
+
+    function setSpotlight(item) {
+      spotlightCat.textContent = `🌟 ${item.cat} • शायरी #${item.id}`;
+      spotlightText.textContent = item.text;
+    }
+
+    setSpotlight(SHAYARI_LIST[0]);
+
+    function renderGrid() {
+      const filtered = SHAYARI_LIST.filter(item => {
+        const catMatch = currentCat === "सभी"
+          ? true
+          : currentCat === "पसंदीदा"
+            ? favorites.includes(item.id)
+            : item.cat === currentCat;
+        const qMatch = !searchQuery || item.text.includes(searchQuery) || item.cat.includes(searchQuery);
+        return catMatch && qMatch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="card"><p class="card-text">इस फ़िल्टर में कोई शायरी नहीं मिली।</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const isFav = favorites.includes(item.id);
+        return `
+          <article class="card">
+            <div>
+              <div class="card-meta">
+                <span>#${item.id} • ${item.cat}</span>
+                <span>2027</span>
+              </div>
+              <p class="card-text" style="margin-top:10px;">${item.text}</p>
+            </div>
+            <div class="card-actions">
+              <button class="chip-btn fav ${isFav ? "active" : ""}" type="button" onclick="toggleFav(${item.id})">${isFav ? "❤️ सेव है" : "🤍 पसंद"}</button>
+              <button class="chip-btn" type="button" onclick="copyShayari(${item.id})">📋 कॉपी</button>
+              <button class="chip-btn" type="button" onclick="shareShayariWa(${item.id})">💬 WhatsApp</button>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    window.toggleFav = function(id) {
+      if (favorites.includes(id)) {
+        favorites = favorites.filter(x => x !== id);
+        showToast("पसंदीदा से हटाया गया");
+      } else {
+        favorites.push(id);
+        showToast("पसंदीदा में सेव किया गया ❤️");
+      }
+      localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
+      renderGrid();
+    };
+
+    window.copyShayari = function(id) {
+      const item = SHAYARI_LIST.find(x => x.id === id);
+      if (!item) return;
+      const sender = nameInput.value.trim() || senderFromUrl;
+      const msg = `${item.text}\n\n${sender ? `${sender} की तरफ़ से — ` : ""}नव वर्ष 2027 की शुभकामनाएँ! 🎉`;
+      copyTextSafe(msg, "शायरी कॉपी हो गई!");
+    };
+
+    window.shareShayariWa = function(id) {
+      const item = SHAYARI_LIST.find(x => x.id === id);
+      if (!item) return;
+      const sender = nameInput.value.trim() || senderFromUrl;
+      const link = buildShareUrl(sender);
+      const msg = `${item.text}\n\n${sender ? `${sender} की तरफ़ से आपको 2027 की बधाई! ` : ""}लिंक देखें: ${link}`;
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    };
+
+    renderGrid();
+
+    // =========================================================================
+    // 6. Events, Test Mode & Modals
+    // =========================================================================
+    const testDrawer = document.getElementById("testDrawer");
+    const testModeToggle = document.getElementById("testModeToggle");
+
+    testModeToggle.addEventListener("click", () => {
+      const isOpen = testDrawer.classList.toggle("open");
+      testModeToggle.classList.toggle("active", isOpen);
+    });
+
+    document.getElementById("testBannerBtn").addEventListener("click", () => {
+      const demoName = nameInput.value.trim() || "Samsad Khan";
+      nameInput.value = demoName;
+      applySenderBanner(demoName);
+      updateShareLinks(demoName);
+      showToast(`Demo ?from=${demoName} बैनर सक्रिय!`);
+    });
+
+    document.getElementById("testAdsBtn").addEventListener("click", () => {
+      mockAdsActive = !mockAdsActive;
+      renderAdSlots();
+      showToast(mockAdsActive ? "Mock AdSense बॉक्स चालू" : "Mock AdSense बॉक्स बंद");
+    });
+
+    document.getElementById("testFireworksBtn").addEventListener("click", () => {
+      playChime();
+      spawnBurst(window.innerWidth * 0.3, window.innerHeight * 0.32, 60);
+      spawnBurst(window.innerWidth * 0.7, window.innerHeight * 0.35, 60);
+      showToast("आतिशबाज़ी टेस्ट चल रहा है! 🎆");
+    });
+
+    document.getElementById("clearTestBannerBtn").addEventListener("click", () => {
+      applySenderBanner(senderFromUrl);
+      showToast("बैनर रीसेट हो गया");
+    });
+
+    document.getElementById("generateBtn").addEventListener("click", () => {
+      const sender = nameInput.value.trim();
+      if (!sender) {
+        showToast("कृपया पहले अपना नाम लिखें!");
+        nameInput.focus();
+        return;
+      }
+      applySenderBanner(sender);
+      updateShareLinks(sender);
+      playChime();
+      spawnBurst(window.innerWidth * 0.35, window.innerHeight * 0.35, 65);
+      spawnBurst(window.innerWidth * 0.65, window.innerHeight * 0.32, 65);
+      showToast(`${sender} के लिए शेयरिंग लिंक तैयार है!`);
+    });
+
+    document.getElementById("copyLinkBtn").addEventListener("click", () => {
+      copyTextSafe(shareLinkInput.value, "लिंक कॉपी हो गया!");
+    });
+
+    document.getElementById("nativeShareBtn").addEventListener("click", async () => {
+      const sender = nameInput.value.trim() || senderFromUrl;
+      const link = shareLinkInput.value || buildShareUrl(sender);
+      const text = `${sender ? `${sender} की तरफ़ से आपको 2027 Happy New Year की हार्दिक शुभकामनाएँ और बधाई!` : "नव वर्ष 2027 की हार्दिक शुभकामनाएँ!"}`;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "नव वर्ष 2027", text, url: link });
+          return;
+        } catch (_) {}
+      }
+      copyTextSafe(`${text} ${link}`, "लिंक कॉपी हो गया — Instagram/अन्य ऐप में पेस्ट करें!");
+    });
+
+    document.getElementById("soundBtn").addEventListener("click", (e) => {
+      soundEnabled = !soundEnabled;
+      e.currentTarget.textContent = soundEnabled ? "🔔 ध्वनि: चालू" : "🔕 ध्वनि: बंद";
+    });
+
+    document.getElementById("surpriseBtn").addEventListener("click", () => {
+      const rand = SHAYARI_LIST[Math.floor(Math.random() * SHAYARI_LIST.length)];
+      setSpotlight(rand);
+      spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.4, 42);
+    });
+
+    document.getElementById("copySpotlightBtn").addEventListener("click", () => {
+      copyTextSafe(`${spotlightText.textContent}\n\nनव वर्ष 2027 की शुभकामनाएँ! 🎉`, "विशेष शायरी कॉपी हो गई!");
+    });
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCat = btn.dataset.cat;
+        renderGrid();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim();
+      renderGrid();
+    });
+
+    // Modals (NO email address or mailto: links)
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+
+    function openModal(type) {
+      if (type === "privacy") {
+        modalTitle.textContent = "Privacy Policy";
+        modalBody.innerHTML = `
+          <p>यह वेबसाइट आपकी गोपनीयता का सम्मान करती है। जब आप <code>?from=</code> लिंक बनाते हैं, तो नाम केवल URL और शेयर संदेश में उपयोग होता है।</p>
+          <p>पसंदीदा शायरी आपके ब्राउज़र के <code>localStorage</code> में सेव रहती है और विज्ञापन के लिए Google AdSense कुकीज़ का उपयोग कर सकता है।</p>`;
+      } else if (type === "about") {
+        modalTitle.textContent = "About Us";
+        modalBody.innerHTML = `
+          <p>यह नव वर्ष 2027 शुभकामना और हिंदी शायरी पोर्टल <strong>Samsad Khan CSS</strong> द्वारा बनाया गया है।</p>
+          <p>यहाँ 42 हिंदी शायरी, श्रेणी फ़िल्टर, खोज और व्यक्तिगत शेयरिंग लिंक की सुविधा उपलब्ध है।</p>`;
+      } else if (type === "terms") {
+        modalTitle.textContent = "Terms & Conditions";
+        modalBody.innerHTML = `
+          <ul>
+            <li>शुभकामना लिंक का उपयोग केवल सकारात्मक और सम्मानजनक संदेश भेजने के लिए करें।</li>
+            <li>शायरी और डिज़ाइन का स्वामित्व संबंधित निर्माता के पास सुरक्षित है।</li>
+          </ul>`;
+      } else if (type === "contact") {
+        modalTitle.textContent = "Contact Us";
+        modalBody.innerHTML = `
+          <p>सुझाव या फ़ीडबैक नीचे लिखें (यह फ़ॉर्म केवल लोकल प्रीव्यू के लिए है):</p>
+          <form id="contactForm">
+            <div class="form-group"><label>आपका नाम</label><input type="text" id="cName" required /></div>
+            <div class="form-group"><label>संदेश</label><textarea id="cMsg" rows="3" required></textarea></div>
+            <button type="submit" class="btn btn-gold">✓ फ़ीडबैक दर्ज करें</button>
+          </form>`;
+        setTimeout(() => {
+          const cf = document.getElementById("contactForm");
+          cf?.addEventListener("submit", (ev) => {
+            ev.preventDefault();
+            cf.reset();
+            modalBackdrop.classList.remove("open");
+            showToast("आपका फ़ीडबैक दर्ज हो गया!");
+          });
+        }, 0);
+      } else if (type === "adsHelper") {
+        modalTitle.textContent = "Owner: ads.txt Helper";
+        const pubNum = (window.ADSENSE_CONFIG.clientId || "ca-pub-XXXXXXXXXXXX").replace(/^ca-/, "");
+        const line = `google.com, ${pubNum}, DIRECT, f08c47fec0942fa0`;
+        modalBody.innerHTML = `
+          <p>अपनी वेबसाइट के रूट फ़ोल्डर में <code>ads.txt</code> फ़ाइल बनाकर यह पंक्ति रखें:</p>
+          <p><code id="adsTxtLine">${line}</code></p>
+          <button type="button" class="btn btn-gold" id="copyAdsTxtBtn">📋 कॉपी करें</button>`;
+        setTimeout(() => {
+          document.getElementById("copyAdsTxtBtn")?.addEventListener("click", () => {
+            copyTextSafe(line, "ads.txt लाइन कॉपी हो गई!");
+          });
+        }, 0);
+      }
+      modalBackdrop.classList.add("open");
+    }
+
+    document.querySelectorAll("[data-modal]").forEach(btn => {
+      btn.addEventListener("click", () => openModal(btn.dataset.modal));
+    });
+    document.getElementById("closeModalBtn").addEventListener("click", () => modalBackdrop.classList.remove("open"));
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
+    });
+  </script>
+</body>
+</html>
